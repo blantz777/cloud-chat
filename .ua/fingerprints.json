@@ -1,0 +1,1385 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "",
+  "generatedAt": "2026-11-09T21:06:59.911Z",
+  "files": {
+    "build.gradle": {
+      "filePath": "build.gradle",
+      "contentHash": "38196d5a4380d2b309e57920b1654cb9317d22f2977206287e6d6d2ac539b4fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 138,
+      "hasStructuralAnalysis": false
+    },
+    "gradlew": {
+      "filePath": "gradlew",
+      "contentHash": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 249,
+      "hasStructuralAnalysis": false
+    },
+    "gradlew.bat": {
+      "filePath": "gradlew.bat",
+      "contentHash": "9ca26d733ada3a45f27b2151288f54e75c9f95b287d1f82ef942ec5cc2d4f006",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 94,
+      "hasStructuralAnalysis": false
+    },
+    "pmd-ruleset.xml": {
+      "filePath": "pmd-ruleset.xml",
+      "contentHash": "b54b49b57804d6a4034d53a279526f5c32a96a0452c91c6df6a15a0e945ddc50",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 71,
+      "hasStructuralAnalysis": false
+    },
+    "settings.gradle": {
+      "filePath": "settings.gradle",
+      "contentHash": "d156b2b5d4dafcfbb96161de5bfd81690c1ff67d4298738ddbb1a691d6097ff3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "contentHash": "5fb6bcca96f9775bf0ef136ed689868e829018036a9308f8ce5a55efbd1f3891",
+      "functions": [
+        {
+          "name": "AnthropicMessagesChatProvider",
+          "params": [
+            "name",
+            "url",
+            "apiKey",
+            "timeout",
+            "extraHeaders",
+            "http"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "name",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "send",
+          "params": [
+            "request"
+          ],
+          "returnType": "CloudChatResponse",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "body",
+          "params": [
+            "request"
+          ],
+          "returnType": "ObjectNode",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "parse",
+          "params": [
+            "root"
+          ],
+          "returnType": "CloudChatResponse",
+          "exported": false,
+          "lineCount": 22
+        }
+      ],
+      "classes": [
+        {
+          "name": "AnthropicMessagesChatProvider",
+          "methods": [
+            "AnthropicMessagesChatProvider",
+            "name",
+            "send",
+            "body",
+            "parse"
+          ],
+          "properties": [
+            "log",
+            "API_VERSION",
+            "DEFAULT_MAX_TOKENS",
+            "TEXT",
+            "REFUSAL",
+            "MAX_TOKENS",
+            "name",
+            "url",
+            "apiKey",
+            "timeout",
+            "extraHeaders",
+            "http"
+          ],
+          "exported": true,
+          "lineCount": 107
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.JsonNode",
+          "specifiers": [
+            "JsonNode"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.node.ArrayNode",
+          "specifiers": [
+            "ArrayNode"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.node.ObjectNode",
+          "specifiers": [
+            "ObjectNode"
+          ]
+        },
+        {
+          "source": "java.time.Duration",
+          "specifiers": [
+            "Duration"
+          ]
+        },
+        {
+          "source": "java.util.LinkedHashMap",
+          "specifiers": [
+            "LinkedHashMap"
+          ]
+        },
+        {
+          "source": "java.util.Map",
+          "specifiers": [
+            "Map"
+          ]
+        },
+        {
+          "source": "org.slf4j.Logger",
+          "specifiers": [
+            "Logger"
+          ]
+        },
+        {
+          "source": "org.slf4j.LoggerFactory",
+          "specifiers": [
+            "LoggerFactory"
+          ]
+        }
+      ],
+      "exports": [
+        "API_VERSION",
+        "DEFAULT_MAX_TOKENS",
+        "AnthropicMessagesChatProvider",
+        "name",
+        "send",
+        "AnthropicMessagesChatProvider"
+      ],
+      "totalLines": 128,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/cloudchat/ChatTurn.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "contentHash": "25ffaf5992cbea687d05bc18d9e474ad1bf872dc5fd2263a07046e2010df4ae9",
+      "functions": [
+        {
+          "name": "user",
+          "params": [
+            "text"
+          ],
+          "returnType": "ChatTurn",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "assistant",
+          "params": [
+            "text"
+          ],
+          "returnType": "ChatTurn",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "appendAll",
+          "params": [
+            "messages",
+            "history"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "ChatTurn",
+          "methods": [
+            "user",
+            "assistant",
+            "appendAll"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 57
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.node.ArrayNode",
+          "specifiers": [
+            "ArrayNode"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "java.util.Locale",
+          "specifiers": [
+            "Locale"
+          ]
+        },
+        {
+          "source": "java.util.Objects",
+          "specifiers": [
+            "Objects"
+          ]
+        }
+      ],
+      "exports": [
+        "user",
+        "assistant",
+        "ChatTurn"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/cloudchat/CloudChatException.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "contentHash": "438c33aaf365724f8ec8c0919a6581976d98123c6f58591d1fab03177e293b51",
+      "functions": [
+        {
+          "name": "CloudChatException",
+          "params": [
+            "message",
+            "cause"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "CloudChatException",
+          "params": [
+            "message",
+            "status",
+            "cause"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "status",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "CloudChatException",
+          "methods": [
+            "CloudChatException",
+            "CloudChatException",
+            "status"
+          ],
+          "properties": [
+            "serialVersionUID",
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "CloudChatException",
+        "CloudChatException",
+        "status",
+        "CloudChatException"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/cloudchat/CloudChatProvider.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "contentHash": "03a4f217240fb87d2d116904ee39e15f6d92aaed4470c152e74e92df3e2f3672",
+      "functions": [],
+      "classes": [
+        {
+          "name": "CloudChatProvider",
+          "methods": [
+            "name",
+            "send",
+            "answer"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "CloudChatProvider"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/cloudchat/CloudChatRequest.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "contentHash": "136b9f07927e54b55e9fefb528b3096008ecbce81260de39e2f344d52d9d5e42",
+      "functions": [
+        {
+          "name": "of",
+          "params": [
+            "model",
+            "system",
+            "history",
+            "userPrompt"
+          ],
+          "returnType": "CloudChatRequest",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "withMaxTokens",
+          "params": [
+            "value"
+          ],
+          "returnType": "CloudChatRequest",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "withTemperature",
+          "params": [
+            "value"
+          ],
+          "returnType": "CloudChatRequest",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "withImages",
+          "params": [
+            "urls"
+          ],
+          "returnType": "CloudChatRequest",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "withExtra",
+          "params": [
+            "name",
+            "value"
+          ],
+          "returnType": "CloudChatRequest",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "CloudChatRequest",
+          "methods": [
+            "of",
+            "withMaxTokens",
+            "withTemperature",
+            "withImages",
+            "withExtra"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 83
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.LinkedHashMap",
+          "specifiers": [
+            "LinkedHashMap"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "java.util.Map",
+          "specifiers": [
+            "Map"
+          ]
+        }
+      ],
+      "exports": [
+        "of",
+        "withMaxTokens",
+        "withTemperature",
+        "withImages",
+        "withExtra",
+        "CloudChatRequest"
+      ],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/cloudchat/CloudChatResponse.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "contentHash": "0b4eb55b403b342657ad9127e1682bd21a75110c219dd1860ba8ace40595312e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "CloudChatResponse",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "CloudChatResponse"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/cloudchat/CloudHttp.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "contentHash": "a8b6087fb0f6a405a8a88b3812de241e7edb83b3cae0e4755580c1ba6979b5b6",
+      "functions": [
+        {
+          "name": "CloudHttp",
+          "params": [
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "CloudHttp",
+          "params": [
+            "http",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "mapper",
+          "params": [],
+          "returnType": "ObjectMapper",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "postJson",
+          "params": [
+            "name",
+            "url",
+            "headers",
+            "body",
+            "timeout"
+          ],
+          "returnType": "JsonNode",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "request",
+          "params": [
+            "url",
+            "headers",
+            "body",
+            "timeout"
+          ],
+          "returnType": "HttpRequest",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "send",
+          "params": [
+            "name",
+            "request",
+            "timeout"
+          ],
+          "returnType": "HttpResponse<String>",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "describe",
+          "params": [
+            "timeout"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "errorDetail",
+          "params": [
+            "body"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "CloudHttp",
+          "methods": [
+            "CloudHttp",
+            "CloudHttp",
+            "mapper",
+            "postJson",
+            "request",
+            "send",
+            "describe",
+            "errorDetail"
+          ],
+          "properties": [
+            "CONNECT_TIMEOUT",
+            "HTTP_OK",
+            "MAX_DETAIL",
+            "http",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 135
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.core.JsonProcessingException",
+          "specifiers": [
+            "JsonProcessingException"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.JsonNode",
+          "specifiers": [
+            "JsonNode"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.node.MissingNode",
+          "specifiers": [
+            "MissingNode"
+          ]
+        },
+        {
+          "source": "java.io.IOException",
+          "specifiers": [
+            "IOException"
+          ]
+        },
+        {
+          "source": "java.net.URI",
+          "specifiers": [
+            "URI"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpClient",
+          "specifiers": [
+            "HttpClient"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpRequest",
+          "specifiers": [
+            "HttpRequest"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpResponse",
+          "specifiers": [
+            "HttpResponse"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpTimeoutException",
+          "specifiers": [
+            "HttpTimeoutException"
+          ]
+        },
+        {
+          "source": "java.time.Duration",
+          "specifiers": [
+            "Duration"
+          ]
+        },
+        {
+          "source": "java.util.Map",
+          "specifiers": [
+            "Map"
+          ]
+        }
+      ],
+      "exports": [
+        "CloudHttp",
+        "CloudHttp",
+        "mapper",
+        "postJson",
+        "CloudHttp"
+      ],
+      "totalLines": 162,
+      "hasStructuralAnalysis": true
+    },
+    "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java": {
+      "filePath": "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "contentHash": "29a31988cd39c97b012ed7f8c051576830a8f9b9977a82d1ef3ec2c95310e2da",
+      "functions": [
+        {
+          "name": "OpenAiCompatibleChatProvider",
+          "params": [
+            "name",
+            "url",
+            "apiKey",
+            "timeout",
+            "http"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "name",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "send",
+          "params": [
+            "request"
+          ],
+          "returnType": "CloudChatResponse",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "body",
+          "params": [
+            "request"
+          ],
+          "returnType": "ObjectNode",
+          "exported": false,
+          "lineCount": 27
+        }
+      ],
+      "classes": [
+        {
+          "name": "OpenAiCompatibleChatProvider",
+          "methods": [
+            "OpenAiCompatibleChatProvider",
+            "name",
+            "send",
+            "body"
+          ],
+          "properties": [
+            "CONTENT",
+            "name",
+            "url",
+            "apiKey",
+            "timeout",
+            "http"
+          ],
+          "exported": true,
+          "lineCount": 76
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.JsonNode",
+          "specifiers": [
+            "JsonNode"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.node.ArrayNode",
+          "specifiers": [
+            "ArrayNode"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.node.ObjectNode",
+          "specifiers": [
+            "ObjectNode"
+          ]
+        },
+        {
+          "source": "java.time.Duration",
+          "specifiers": [
+            "Duration"
+          ]
+        },
+        {
+          "source": "java.util.Map",
+          "specifiers": [
+            "Map"
+          ]
+        }
+      ],
+      "exports": [
+        "OpenAiCompatibleChatProvider",
+        "name",
+        "send",
+        "OpenAiCompatibleChatProvider"
+      ],
+      "totalLines": 92,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java": {
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "contentHash": "198b59ac06195ac4ce738e4ab1f0734fd3e5c4f6f240885ce6a2063e58cb49bf",
+      "functions": [
+        {
+          "name": "setUp",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "tearDown",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "provider",
+          "params": [
+            "apiKey",
+            "timeout"
+          ],
+          "returnType": "AnthropicMessagesChatProvider",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "stub",
+          "params": [
+            "body"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "success",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "minimalRequest",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "httpError",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "timeout",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "malformedBody",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "refusal",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "maxTokens",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "imagesUnsupported",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "AnthropicMessagesChatProviderTest",
+          "methods": [
+            "setUp",
+            "tearDown",
+            "provider",
+            "stub",
+            "success",
+            "minimalRequest",
+            "httpError",
+            "timeout",
+            "malformedBody",
+            "refusal",
+            "maxTokens",
+            "imagesUnsupported"
+          ],
+          "properties": [
+            "PATH",
+            "wireMock",
+            "url",
+            "http"
+          ],
+          "exported": false,
+          "lineCount": 177
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.lantz.cloudchat.TestNet.LOOPBACK",
+          "specifiers": [
+            "LOOPBACK"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.WireMockServer",
+          "specifiers": [
+            "WireMockServer"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.core.WireMockConfiguration",
+          "specifiers": [
+            "WireMockConfiguration"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpTimeoutException",
+          "specifiers": [
+            "HttpTimeoutException"
+          ]
+        },
+        {
+          "source": "java.time.Duration",
+          "specifiers": [
+            "Duration"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "java.util.Map",
+          "specifiers": [
+            "Map"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.AfterEach",
+          "specifiers": [
+            "AfterEach"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.BeforeEach",
+          "specifiers": [
+            "BeforeEach"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.DisplayName",
+          "specifiers": [
+            "DisplayName"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 196,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/cloudchat/ChatTurnTest.java": {
+      "filePath": "src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "contentHash": "0ffca84bb6bb8a845e8e41c6323ec370dccc88e847128e510879556da52f5995",
+      "functions": [
+        {
+          "name": "factories",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "required",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "ChatTurnTest",
+          "methods": [
+            "factories",
+            "required"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.DisplayName",
+          "specifiers": [
+            "DisplayName"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/cloudchat/CloudHttpTest.java": {
+      "filePath": "src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "contentHash": "9c6d4d60d0fbc2d19505eafc871f890622060b0ad68554b0e860a80672e16454",
+      "functions": [
+        {
+          "name": "errorDetailShapes",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "errorDetailTruncates",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "describe",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "CloudHttpTest",
+          "methods": [
+            "errorDetailShapes",
+            "errorDetailTruncates",
+            "describe"
+          ],
+          "properties": [
+            "http"
+          ],
+          "exported": false,
+          "lineCount": 36
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "java.time.Duration",
+          "specifiers": [
+            "Duration"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.DisplayName",
+          "specifiers": [
+            "DisplayName"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java": {
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "contentHash": "b5b924f21a86a3bf1bc324dc16d07fb260c4b2ca86c9970c625d28088e6f5727",
+      "functions": [
+        {
+          "name": "setUp",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "tearDown",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "provider",
+          "params": [
+            "apiKey",
+            "timeout"
+          ],
+          "returnType": "OpenAiCompatibleChatProvider",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "completion",
+          "params": [
+            "content",
+            "finishReason"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "success",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "minimalRequest",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "images",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "httpError",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "httpErrorHtmlBody",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "timeout",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "malformedBody",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "emptyAnswer",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "noChoices",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "connectionFailed",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "interrupted",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "classes": [
+        {
+          "name": "OpenAiCompatibleChatProviderTest",
+          "methods": [
+            "setUp",
+            "tearDown",
+            "provider",
+            "completion",
+            "success",
+            "minimalRequest",
+            "images",
+            "httpError",
+            "httpErrorHtmlBody",
+            "timeout",
+            "malformedBody",
+            "emptyAnswer",
+            "noChoices",
+            "connectionFailed",
+            "interrupted"
+          ],
+          "properties": [
+            "PATH",
+            "wireMock",
+            "url",
+            "http"
+          ],
+          "exported": false,
+          "lineCount": 230
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.github.tomakehurst.wiremock.client.WireMock",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.lantz.cloudchat.TestNet.LOOPBACK",
+          "specifiers": [
+            "LOOPBACK"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.WireMockServer",
+          "specifiers": [
+            "WireMockServer"
+          ]
+        },
+        {
+          "source": "com.github.tomakehurst.wiremock.core.WireMockConfiguration",
+          "specifiers": [
+            "WireMockConfiguration"
+          ]
+        },
+        {
+          "source": "java.net.ConnectException",
+          "specifiers": [
+            "ConnectException"
+          ]
+        },
+        {
+          "source": "java.net.http.HttpTimeoutException",
+          "specifiers": [
+            "HttpTimeoutException"
+          ]
+        },
+        {
+          "source": "java.time.Duration",
+          "specifiers": [
+            "Duration"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.AfterEach",
+          "specifiers": [
+            "AfterEach"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.BeforeEach",
+          "specifiers": [
+            "BeforeEach"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.DisplayName",
+          "specifiers": [
+            "DisplayName"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 249,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/java/com/lantz/cloudchat/TestNet.java": {
+      "filePath": "src/test/java/com/lantz/cloudchat/TestNet.java",
+      "contentHash": "7c86e59a73dfc76715562fa9e1887965ef75556cb83ec261aaaeb2df668bddac",
+      "functions": [
+        {
+          "name": "TestNet",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "TestNet",
+          "methods": [
+            "TestNet"
+          ],
+          "properties": [
+            "LOOPBACK"
+          ],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "LOOPBACK",
+        "TestNet"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

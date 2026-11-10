@@ -1,0 +1,2077 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "cloud-chat",
+    "languages": [
+      "batch",
+      "gradle",
+      "java",
+      "shell",
+      "xml"
+    ],
+    "frameworks": [
+      "Jackson",
+      "SLF4J",
+      "JUnit",
+      "Gradle"
+    ],
+    "description": "Framework-free Java clients for OpenAI-compatible chat-completions and Anthropic Messages endpoints: CloudChatProvider, CloudChatRequest and the CloudHttp transport.",
+    "analyzedAt": "2026-11-09T21:06:59.646Z",
+    "gitCommitHash": ""
+  },
+  "nodes": [
+    {
+      "id": "config:build.gradle",
+      "type": "config",
+      "name": "build.gradle",
+      "filePath": "build.gradle",
+      "summary": "Gradle build for the com.lantz:cloud-chat 1.0.0 java-library: Java 21, Jackson (api) and SLF4J dependencies, JUnit/AssertJ/Mockito/WireMock tests, and quality gates (Spotless google-java-format, PMD 7.3.0, JaCoCo 95% line/branch coverage), plus Javadoc expansion and mavenLocal publishing.",
+      "tags": [
+        "build-system",
+        "configuration",
+        "gradle",
+        "quality-gates",
+        "publishing"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "compileJava depends on spotlessApply so sources are auto-formatted before compilation; OWASP dependencyCheck is opt-in and not wired into check."
+    },
+    {
+      "id": "file:gradlew.bat",
+      "type": "file",
+      "name": "gradlew.bat",
+      "filePath": "gradlew.bat",
+      "summary": "Standard Windows Gradle wrapper launcher that locates a Java executable (JAVA_HOME or PATH) and runs the Gradle wrapper jar.",
+      "tags": [
+        "build-system",
+        "script",
+        "gradle-wrapper",
+        "windows"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Batch script using :findJavaFromJavaHome, :execute, :fail and :mainEnd labels as goto targets for control flow."
+    },
+    {
+      "id": "config:pmd-ruleset.xml",
+      "type": "config",
+      "name": "pmd-ruleset.xml",
+      "filePath": "pmd-ruleset.xml",
+      "summary": "Custom PMD ruleset enabling the bestpractices, codestyle, design, errorprone, multithreading, performance and security categories while excluding noisy rules such as GuardLogStatement, LawOfDemeter and AvoidDuplicateLiterals.",
+      "tags": [
+        "configuration",
+        "static-analysis",
+        "pmd",
+        "code-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:settings.gradle",
+      "type": "config",
+      "name": "settings.gradle",
+      "filePath": "settings.gradle",
+      "summary": "Gradle settings file naming the root project 'cloud-chat'.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "gradle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradlew",
+      "type": "file",
+      "name": "gradlew",
+      "filePath": "gradlew",
+      "summary": "Standard Gradle wrapper POSIX shell launcher that locates a Java runtime, resolves the app home and invokes gradle-wrapper.jar with the project's pinned Gradle version.",
+      "tags": [
+        "build-system",
+        "entry-point",
+        "script",
+        "gradle-wrapper"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Generated boilerplate POSIX sh script; defines small warn/die helpers and handles Cygwin/MSYS/Darwin path quirks."
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "type": "file",
+      "name": "AnthropicMessagesChatProvider.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "summary": "CloudChatProvider implementation for Anthropic's Messages API: builds the /v1/messages body with anthropic-version and x-api-key headers, and parses joined text blocks, treating refusal as an error.",
+      "tags": [
+        "service",
+        "api-client",
+        "anthropic",
+        "provider",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "file",
+      "name": "ChatTurn.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "summary": "Record for one prior conversation turn (role + text) with a Role enum exposing wire names and a helper to append history to a JSON messages array.",
+      "tags": [
+        "data-model",
+        "record",
+        "serialization",
+        "chat",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Java record with compact constructor validation and a nested enum."
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "file",
+      "name": "CloudChatException.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "summary": "Runtime exception for failed provider calls, carrying a provider-prefixed message, optional HTTP status and underlying cause.",
+      "tags": [
+        "error-handling",
+        "exception",
+        "data-model",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "type": "file",
+      "name": "CloudChatProvider.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "summary": "Core interface for chat endpoints reached over HTTP, defining name() and send() plus a default answer() that rejects empty replies.",
+      "tags": [
+        "type-definition",
+        "interface",
+        "api-client",
+        "entry-point",
+        "tested"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses a Java default interface method to share answer() logic across providers."
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "file",
+      "name": "CloudChatRequest.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "summary": "Immutable provider-neutral chat request record (model, system prompt, history, user prompt, images, max tokens, temperature, extra fields) with null-normalizing constructor and wither-style copy methods.",
+      "tags": [
+        "data-model",
+        "record",
+        "builder",
+        "chat",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Record with compact constructor normalizing null collections and immutable 'with*' copy methods."
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "file",
+      "name": "CloudChatResponse.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "summary": "Tiny record holding a provider's reply: stripped answer text and the stop/finish reason.",
+      "tags": [
+        "data-model",
+        "record",
+        "type-definition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "file",
+      "name": "CloudHttp.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "summary": "Shared JSON-over-HTTP POST transport for all providers using java.net.http.HttpClient, with per-request timeouts and uniform CloudChatException error reporting that never leaks raw response bodies.",
+      "tags": [
+        "service",
+        "http-client",
+        "utility",
+        "error-handling",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "type": "file",
+      "name": "OpenAiCompatibleChatProvider.java",
+      "filePath": "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "summary": "CloudChatProvider for OpenAI-compatible /chat/completions endpoints (Groq, Gemini shim, Ollama/router), sending bearer auth and multimodal image parts and reading choices[0].",
+      "tags": [
+        "service",
+        "api-client",
+        "openai",
+        "provider",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "type": "file",
+      "name": "AnthropicMessagesChatProviderTest.java",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "summary": "WireMock-backed JUnit tests for AnthropicMessagesChatProvider covering request shape, HTTP errors, timeouts, malformed bodies, refusals, max_tokens truncation and image rejection.",
+      "tags": [
+        "test",
+        "wiremock",
+        "anthropic",
+        "integration-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "type": "file",
+      "name": "ChatTurnTest.java",
+      "filePath": "src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "summary": "Unit tests for ChatTurn factory methods, role wire names and null validation.",
+      "tags": [
+        "test",
+        "unit-test",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "type": "file",
+      "name": "CloudHttpTest.java",
+      "filePath": "src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "summary": "Unit tests for CloudHttp error-detail extraction across JSON error shapes, truncation, and timeout description formatting.",
+      "tags": [
+        "test",
+        "unit-test",
+        "http-client"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "type": "file",
+      "name": "OpenAiCompatibleChatProviderTest.java",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "summary": "WireMock-backed JUnit tests for OpenAiCompatibleChatProvider covering request bodies, images, HTTP/HTML errors, timeouts, malformed and empty answers, connection failures and interrupts.",
+      "tags": [
+        "test",
+        "wiremock",
+        "openai",
+        "integration-test"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/cloudchat/TestNet.java",
+      "type": "file",
+      "name": "TestNet.java",
+      "filePath": "src/test/java/com/lantz/cloudchat/TestNet.java",
+      "summary": "Test helper holding the 127.0.0.1 loopback constant WireMock stubs bind to, avoiding macOS wildcard-bind port collisions.",
+      "tags": [
+        "test",
+        "test-helper",
+        "config",
+        "network"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:AnthropicMessagesChatProvider",
+      "type": "class",
+      "name": "AnthropicMessagesChatProvider",
+      "filePath": "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "lineRange": [
+        21,
+        127
+      ],
+      "summary": "Anthropic Messages API provider that adds version/key headers, defaults max_tokens to 4096 and parses text content blocks.",
+      "tags": [
+        "service",
+        "api-client",
+        "anthropic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "lineRange": [
+        72,
+        84
+      ],
+      "summary": "Rejects image input, assembles headers and POSTs the request body via CloudHttp, then parses the response.",
+      "tags": [
+        "api-client",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:body",
+      "type": "function",
+      "name": "body",
+      "filePath": "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "lineRange": [
+        86,
+        102
+      ],
+      "summary": "Builds the Messages API JSON payload: model, max_tokens, temperature, system, extra fields, history and the user turn.",
+      "tags": [
+        "serialization",
+        "request-builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:parse",
+      "type": "function",
+      "name": "parse",
+      "filePath": "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "lineRange": [
+        105,
+        126
+      ],
+      "summary": "Throws on refusal stop_reason, joins text blocks, warns on max_tokens truncation and returns a CloudChatResponse.",
+      "tags": [
+        "parsing",
+        "error-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/ChatTurn.java:ChatTurn",
+      "type": "class",
+      "name": "ChatTurn",
+      "filePath": "src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "lineRange": [
+        15,
+        71
+      ],
+      "summary": "Record of a conversation turn with USER/ASSISTANT roles, factory methods and a messages-array append helper.",
+      "tags": [
+        "data-model",
+        "record",
+        "chat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/CloudChatException.java:CloudChatException",
+      "type": "class",
+      "name": "CloudChatException",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "lineRange": [
+        11,
+        48
+      ],
+      "summary": "RuntimeException subclass with an HTTP status field (0 when no response) for chat provider failures.",
+      "tags": [
+        "exception",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:CloudChatProvider",
+      "type": "class",
+      "name": "CloudChatProvider",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "lineRange": [
+        10,
+        45
+      ],
+      "summary": "Interface for HTTP chat providers with name(), send() and a default answer() enforcing non-empty text.",
+      "tags": [
+        "interface",
+        "type-definition",
+        "api-client"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:answer",
+      "type": "function",
+      "name": "answer",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "lineRange": [
+        36,
+        44
+      ],
+      "summary": "Default method that sends a request and throws CloudChatException when the reply text is empty, otherwise returns it.",
+      "tags": [
+        "validation",
+        "api-client"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:CloudChatRequest",
+      "type": "class",
+      "name": "CloudChatRequest",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "lineRange": [
+        20,
+        102
+      ],
+      "summary": "Immutable chat request record with an of() factory and withMaxTokens/withTemperature/withImages/withExtra copy methods.",
+      "tags": [
+        "data-model",
+        "record",
+        "builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:of",
+      "type": "function",
+      "name": "of",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "lineRange": [
+        48,
+        54
+      ],
+      "summary": "Static factory creating a request with only model, system, history and user prompt set.",
+      "tags": [
+        "factory",
+        "builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:withExtra",
+      "type": "function",
+      "name": "withExtra",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "lineRange": [
+        96,
+        101
+      ],
+      "summary": "Returns a copy of the request with an additional provider-specific top-level body field.",
+      "tags": [
+        "builder",
+        "immutability"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/CloudChatResponse.java:CloudChatResponse",
+      "type": "class",
+      "name": "CloudChatResponse",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "lineRange": [
+        10,
+        10
+      ],
+      "summary": "Record pairing answer text with the stop reason.",
+      "tags": [
+        "data-model",
+        "record"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/CloudHttp.java:CloudHttp",
+      "type": "class",
+      "name": "CloudHttp",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "lineRange": [
+        27,
+        161
+      ],
+      "summary": "HTTP helper wrapping HttpClient and Jackson ObjectMapper to POST JSON and translate failures into CloudChatException.",
+      "tags": [
+        "http-client",
+        "service",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "type": "function",
+      "name": "postJson",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "lineRange": [
+        81,
+        104
+      ],
+      "summary": "POSTs a JSON body, throws CloudChatException with status and provider error detail on non-200, and parses the response JSON.",
+      "tags": [
+        "http-client",
+        "error-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:request",
+      "type": "function",
+      "name": "request",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "lineRange": [
+        106,
+        119
+      ],
+      "summary": "Builds an HttpRequest with JSON content type, timeout and caller headers.",
+      "tags": [
+        "http-client",
+        "request-builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "lineRange": [
+        121,
+        134
+      ],
+      "summary": "Sends the request and maps timeouts, I/O failures and interrupts to CloudChatException.",
+      "tags": [
+        "http-client",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:errorDetail",
+      "type": "function",
+      "name": "errorDetail",
+      "filePath": "src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "lineRange": [
+        147,
+        160
+      ],
+      "summary": "Extracts a single-line provider error message (string or {message,type}) from a JSON error body, truncated to 200 chars.",
+      "tags": [
+        "parsing",
+        "error-handling",
+        "sanitization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:OpenAiCompatibleChatProvider",
+      "type": "class",
+      "name": "OpenAiCompatibleChatProvider",
+      "filePath": "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "lineRange": [
+        16,
+        91
+      ],
+      "summary": "OpenAI-compatible chat-completions provider with optional bearer auth and multimodal image parts.",
+      "tags": [
+        "service",
+        "api-client",
+        "openai"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "lineRange": [
+        53,
+        62
+      ],
+      "summary": "Posts the chat-completions request and reads choices[0] message content and finish_reason into a CloudChatResponse.",
+      "tags": [
+        "api-client",
+        "parsing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:body",
+      "type": "function",
+      "name": "body",
+      "filePath": "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "lineRange": [
+        64,
+        90
+      ],
+      "summary": "Builds the chat-completions payload with system message, history and a text or text+image_url user turn.",
+      "tags": [
+        "serialization",
+        "request-builder"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:AnthropicMessagesChatProviderTest",
+      "type": "class",
+      "name": "AnthropicMessagesChatProviderTest",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        19,
+        195
+      ],
+      "summary": "JUnit test class exercising the Anthropic provider against a WireMock stub.",
+      "tags": [
+        "test",
+        "wiremock"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:success",
+      "type": "function",
+      "name": "success",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        50,
+        78
+      ],
+      "summary": "Verifies headers, request body and joined text answer for a full Anthropic request.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:minimalRequest",
+      "type": "function",
+      "name": "minimalRequest",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        80,
+        96
+      ],
+      "summary": "Verifies default max_tokens and omitted optional fields for a minimal request.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:httpError",
+      "type": "function",
+      "name": "httpError",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        98,
+        119
+      ],
+      "summary": "Verifies HTTP error status and provider detail are surfaced in CloudChatException.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:timeout",
+      "type": "function",
+      "name": "timeout",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        121,
+        138
+      ],
+      "summary": "Verifies a slow stub produces a timeout CloudChatException.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:malformedBody",
+      "type": "function",
+      "name": "malformedBody",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        140,
+        153
+      ],
+      "summary": "Verifies a non-JSON body yields a malformed-response error.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:refusal",
+      "type": "function",
+      "name": "refusal",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        155,
+        169
+      ],
+      "summary": "Verifies stop_reason=refusal raises an error naming the category.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:maxTokens",
+      "type": "function",
+      "name": "maxTokens",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        171,
+        183
+      ],
+      "summary": "Verifies truncated max_tokens replies still return their text.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:imagesUnsupported",
+      "type": "function",
+      "name": "imagesUnsupported",
+      "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "lineRange": [
+        185,
+        194
+      ],
+      "summary": "Verifies image input is rejected with IllegalArgumentException.",
+      "tags": [
+        "test",
+        "anthropic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/cloudchat/ChatTurnTest.java:ChatTurnTest",
+      "type": "class",
+      "name": "ChatTurnTest",
+      "filePath": "src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "lineRange": [
+        8,
+        26
+      ],
+      "summary": "Unit tests for ChatTurn factories and null checks.",
+      "tags": [
+        "test",
+        "unit-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/cloudchat/CloudHttpTest.java:CloudHttpTest",
+      "type": "class",
+      "name": "CloudHttpTest",
+      "filePath": "src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "lineRange": [
+        10,
+        45
+      ],
+      "summary": "Unit tests for CloudHttp errorDetail and describe helpers.",
+      "tags": [
+        "test",
+        "unit-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/CloudHttpTest.java:errorDetailShapes",
+      "type": "function",
+      "name": "errorDetailShapes",
+      "filePath": "src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "lineRange": [
+        15,
+        29
+      ],
+      "summary": "Checks error-detail extraction for string, object, type-only and non-JSON error bodies.",
+      "tags": [
+        "test",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:OpenAiCompatibleChatProviderTest",
+      "type": "class",
+      "name": "OpenAiCompatibleChatProviderTest",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        19,
+        248
+      ],
+      "summary": "JUnit test class exercising the OpenAI-compatible provider against a WireMock stub.",
+      "tags": [
+        "test",
+        "wiremock"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:success",
+      "type": "function",
+      "name": "success",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        53,
+        80
+      ],
+      "summary": "Verifies bearer header, request body and parsed answer for a full request.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:minimalRequest",
+      "type": "function",
+      "name": "minimalRequest",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        82,
+        96
+      ],
+      "summary": "Verifies optional fields and auth header are omitted for a minimal request.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:images",
+      "type": "function",
+      "name": "images",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        98,
+        116
+      ],
+      "summary": "Verifies images are sent as text plus image_url content parts.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:httpError",
+      "type": "function",
+      "name": "httpError",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        118,
+        139
+      ],
+      "summary": "Verifies HTTP status and provider error message appear in the exception.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:httpErrorHtmlBody",
+      "type": "function",
+      "name": "httpErrorHtmlBody",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        141,
+        156
+      ],
+      "summary": "Verifies an HTML error body is not leaked into the exception message.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:timeout",
+      "type": "function",
+      "name": "timeout",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        158,
+        174
+      ],
+      "summary": "Verifies request timeouts raise a timed-out CloudChatException.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:malformedBody",
+      "type": "function",
+      "name": "malformedBody",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        176,
+        189
+      ],
+      "summary": "Verifies a non-JSON response raises a malformed-body error.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:emptyAnswer",
+      "type": "function",
+      "name": "emptyAnswer",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        191,
+        202
+      ],
+      "summary": "Verifies answer() rejects an empty content reply with the stop reason.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:connectionFailed",
+      "type": "function",
+      "name": "connectionFailed",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        214,
+        228
+      ],
+      "summary": "Verifies a refused connection raises a connection-failed error with the cause.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:interrupted",
+      "type": "function",
+      "name": "interrupted",
+      "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "lineRange": [
+        230,
+        247
+      ],
+      "summary": "Verifies an interrupted send raises an interrupted error and restores the interrupt flag.",
+      "tags": [
+        "test",
+        "openai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/cloudchat/TestNet.java:TestNet",
+      "type": "class",
+      "name": "TestNet",
+      "filePath": "src/test/java/com/lantz/cloudchat/TestNet.java",
+      "lineRange": [
+        4,
+        19
+      ],
+      "summary": "Utility class exposing the LOOPBACK address constant for WireMock-based tests.",
+      "tags": [
+        "test-helper",
+        "constants"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "config:pmd-ruleset.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/test/java/com/lantz/cloudchat/TestNet.java",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:settings.gradle",
+      "target": "config:build.gradle",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "config:build.gradle",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "file:gradlew",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:AnthropicMessagesChatProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:AnthropicMessagesChatProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:body",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:parse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/ChatTurn.java:ChatTurn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/ChatTurn.java:ChatTurn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatException.java:CloudChatException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatException.java:CloudChatException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:CloudChatProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:CloudChatProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:answer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:answer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:CloudChatRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:CloudChatRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:of",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:of",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:withExtra",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudChatRequest.java:withExtra",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatResponse.java:CloudChatResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatResponse.java:CloudChatResponse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudHttp.java:CloudHttp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudHttp.java:CloudHttp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:errorDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:OpenAiCompatibleChatProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "class:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:OpenAiCompatibleChatProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "function:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:body",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:AnthropicMessagesChatProviderTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:AnthropicMessagesChatProviderTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:minimalRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:httpError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:timeout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:malformedBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:refusal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:maxTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java:imagesUnsupported",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/ChatTurnTest.java:ChatTurnTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/ChatTurnTest.java:ChatTurnTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/CloudHttpTest.java:CloudHttpTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/CloudHttpTest.java:CloudHttpTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/CloudHttpTest.java:errorDetailShapes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:OpenAiCompatibleChatProviderTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:OpenAiCompatibleChatProviderTest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:minimalRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:images",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:httpError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:httpErrorHtmlBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:timeout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:malformedBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:emptyAnswer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:connectionFailed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:interrupted",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/TestNet.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/TestNet.java:TestNet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/TestNet.java",
+      "target": "class:src/test/java/com/lantz/cloudchat/TestNet.java:TestNet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:AnthropicMessagesChatProvider",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:CloudChatProvider",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:OpenAiCompatibleChatProvider",
+      "target": "class:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:CloudChatProvider",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:send",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:send",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:send",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:postJson",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudHttp.java:errorDetail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:send",
+      "target": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:body",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:send",
+      "target": "function:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java:parse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:send",
+      "target": "function:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java:body",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/TestNet.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "file:src/test/java/com/lantz/cloudchat/TestNet.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudChatException.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+      "target": "file:src/main/java/com/lantz/cloudchat/CloudHttp.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java:emptyAnswer",
+      "target": "function:src/main/java/com/lantz/cloudchat/CloudChatProvider.java:answer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:gradlew",
+      "target": "config:build.gradle",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:api",
+      "name": "Public API & Model",
+      "description": "Provider-neutral contract of the library: the CloudChatProvider interface plus the CloudChatRequest, CloudChatResponse and ChatTurn records and the CloudChatException error type.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java",
+        "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+        "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
+        "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+        "file:src/main/java/com/lantz/cloudchat/CloudChatException.java"
+      ]
+    },
+    {
+      "id": "layer:providers",
+      "name": "Provider Implementations",
+      "description": "Concrete CloudChatProvider implementations that translate requests into OpenAI-compatible /chat/completions and Anthropic /v1/messages wire formats and parse their replies.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
+        "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java"
+      ]
+    },
+    {
+      "id": "layer:transport",
+      "name": "HTTP Transport",
+      "description": "CloudHttp, the shared JSON-over-HTTP POST transport built on java.net.http.HttpClient with error-detail extraction used by every provider.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/CloudHttp.java"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Tests",
+      "description": "JUnit and WireMock tests for the providers, ChatTurn and CloudHttp, plus the TestNet loopback helper.",
+      "nodeIds": [
+        "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+        "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+        "file:src/test/java/com/lantz/cloudchat/ChatTurnTest.java",
+        "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+        "file:src/test/java/com/lantz/cloudchat/TestNet.java"
+      ]
+    },
+    {
+      "id": "layer:build",
+      "name": "Build & Tooling",
+      "description": "Gradle build and settings for the Java 21 java-library, the Gradle wrapper launchers, and the custom PMD ruleset.",
+      "nodeIds": [
+        "config:build.gradle",
+        "config:settings.gradle",
+        "config:pmd-ruleset.xml",
+        "file:gradlew",
+        "file:gradlew.bat"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "The CloudChatProvider Contract",
+      "description": "cloud-chat has no README or main method; it is a library, and its front door is the CloudChatProvider interface. Every chat endpoint is reached through name() and send(), and a default answer() method wraps send() and rejects empty replies. Everything else in the project is either the data this interface trades in, an implementation of it, or the transport those implementations share.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/CloudChatProvider.java"
+      ],
+      "languageLesson": "Java default methods let an interface ship shared behavior (here, answer() built on top of send()) without forcing an abstract base class, so implementations only write the provider-specific parts."
+    },
+    {
+      "order": 2,
+      "title": "Requests, Responses and Turns",
+      "description": "CloudChatRequest is the provider-neutral input to send(): model, system prompt, conversation history, user prompt, images, max tokens, temperature and extra wire fields, with null-normalizing defaults. History is a list of ChatTurn records, each a role plus text, and ChatTurn knows how to append itself to a JSON messages array. CloudChatResponse is deliberately tiny: the stripped answer text and the stop or finish reason. ChatTurn and these records have the highest fan-in in the graph, so they make up the vocabulary the rest of the code uses.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/CloudChatRequest.java",
+        "file:src/main/java/com/lantz/cloudchat/ChatTurn.java",
+        "file:src/main/java/com/lantz/cloudchat/CloudChatResponse.java"
+      ],
+      "languageLesson": "Java records give immutable value types with generated accessors, equals and hashCode. A compact canonical constructor is the idiomatic place to validate or normalize components, for example turning a null history into List.of()."
+    },
+    {
+      "order": 3,
+      "title": "One Error Type",
+      "description": "CloudChatException is the single runtime exception every failed provider call surfaces as. It carries a provider-prefixed message, an optional HTTP status and the underlying cause, so callers can tell a 429 from a timeout without catching transport-specific exceptions. This completes the public API layer introduced in Steps 1-2.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/CloudChatException.java"
+      ],
+      "languageLesson": "Unchecked exceptions (extending RuntimeException) keep the send() signature clean. An optional status is often modeled as a nullable Integer or OptionalInt rather than a sentinel value such as -1."
+    },
+    {
+      "order": 4,
+      "title": "CloudHttp Shared Transport",
+      "description": "Before looking at concrete providers, look at what they all sit on. CloudHttp is the shared JSON-over-HTTP POST transport built on java.net.http.HttpClient, with per-request timeouts. It turns every failure, whether a non-2xx status, an HTML error page or a timeout, into the CloudChatException from Step 3, pulling a readable detail out of the many JSON error shapes vendors return. Centralizing this means the providers only deal with request and response shapes, never with sockets.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/CloudHttp.java"
+      ],
+      "languageLesson": "java.net.http.HttpClient (JDK 11+) is thread-safe and meant to be reused. Timeouts can be set per HttpRequest, and a java.net.http.HttpTimeoutException signals that one expired."
+    },
+    {
+      "order": 5,
+      "title": "OpenAI-Compatible Provider",
+      "description": "OpenAiCompatibleChatProvider implements CloudChatProvider for any /chat/completions endpoint: Groq, Gemini's OpenAI shim, or a local Ollama or router. It maps a CloudChatRequest onto the OpenAI messages format (system message, ChatTurn history, and multimodal image parts for the user turn), sends it with bearer auth through CloudHttp, and reads choices[0] into a CloudChatResponse. One class covers many vendors because they all speak the same wire format.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Anthropic Messages Provider",
+      "description": "AnthropicMessagesChatProvider is the second implementation, and comparing it with Step 5 shows why the neutral request model exists. Anthropic's /v1/messages endpoint puts the system prompt at the top level rather than in the messages, authenticates with x-api-key and an anthropic-version header, and returns a list of content blocks with a stop_reason. The provider handles those differences internally, so callers send the same CloudChatRequest to either provider.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "WireMock-Backed Tests",
+      "description": "The tests show the edge cases each layer has to handle. The two provider tests stand up WireMock stubs to check request bodies, image parts, HTTP and HTML errors, timeouts, malformed or empty answers, refusals and max_tokens truncation. CloudHttpTest checks error-detail extraction on its own. TestNet pins stubs to the 127.0.0.1 loopback address, which avoids macOS wildcard-bind port collisions.",
+      "nodeIds": [
+        "file:src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
+        "file:src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
+        "file:src/test/java/com/lantz/cloudchat/CloudHttpTest.java",
+        "file:src/test/java/com/lantz/cloudchat/TestNet.java"
+      ],
+      "languageLesson": "WireMock runs a real HTTP server inside the test JVM, so the providers run their real HttpClient code against stubbed responses. This catches serialization and header bugs that mocking the client would hide."
+    },
+    {
+      "order": 8,
+      "title": "Build and Quality Gates",
+      "description": "build.gradle packages everything as the com.lantz:cloud-chat java-library on Java 21. Jackson is an api dependency because its JSON types appear in the public surface, while SLF4J is used for logging and JUnit, AssertJ, Mockito and WireMock are used for the tests from Step 7. The custom pmd-ruleset.xml turns on broad PMD categories (best practices, design, error-prone, security and others) and excludes noisy rules, so static analysis runs as part of the build.",
+      "nodeIds": [
+        "config:build.gradle",
+        "config:pmd-ruleset.xml",
+        "config:settings.gradle"
+      ],
+      "languageLesson": "In the Gradle java-library plugin, 'api' dependencies leak onto consumers' compile classpath while 'implementation' dependencies stay internal. Use api only for types exposed in your public signatures."
+    }
+  ]
+}

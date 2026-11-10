@@ -1,0 +1,48 @@
+package com.lantz.cloudchat;
+
+/**
+ * A failed call to a chat provider (cloud API or another LLM endpoint).
+ *
+ * <p>The message names the provider and the reason (HTTP status plus the provider's own short error
+ * message, a timeout, a connection failure, a malformed body) — never the raw response body, which
+ * can echo request content or carry a server stack trace. The underlying exception, when there is
+ * one, is kept as the cause, so connectivity checks that walk the cause chain still work.
+ */
+public class CloudChatException extends RuntimeException {
+
+  private static final long serialVersionUID = 1L;
+
+  /** HTTP status of the failed response, or {@code 0} when the call never got one. */
+  private final int status;
+
+  /**
+   * Creates an exception for a failure without an HTTP status.
+   *
+   * @param message the provider-prefixed message
+   * @param cause the underlying failure, or {@code null}
+   */
+  public CloudChatException(final String message, final Throwable cause) {
+    this(message, 0, cause);
+  }
+
+  /**
+   * Creates an exception.
+   *
+   * @param message the provider-prefixed message
+   * @param status the HTTP status, or {@code 0}
+   * @param cause the underlying failure, or {@code null}
+   */
+  public CloudChatException(final String message, final int status, final Throwable cause) {
+    super(message, cause);
+    this.status = status;
+  }
+
+  /**
+   * Returns the HTTP status of the failed response.
+   *
+   * @return the status, or {@code 0} when there was no response
+   */
+  public int status() {
+    return status;
+  }
+}

@@ -1,0 +1,102 @@
+package com.lantz.cloudchat;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * One provider-neutral chat request: an optional system message, prior turns, and the new user
+ * turn. {@code null} numeric options are left out of the request (the provider's default applies).
+ *
+ * @param model the provider's model id
+ * @param system the system message, or {@code null} for none
+ * @param history prior user and assistant turns
+ * @param userPrompt the new user turn
+ * @param imageUrls image URLs ({@code data:} URLs included) attached to the user turn
+ * @param maxTokens {@code max_tokens}, or {@code null}
+ * @param temperature {@code temperature}, or {@code null}
+ * @param extraFields provider-specific top-level body fields, added as-is
+ */
+public record CloudChatRequest(
+    String model,
+    String system,
+    List<ChatTurn> history,
+    String userPrompt,
+    List<String> imageUrls,
+    Integer maxTokens,
+    Double temperature,
+    Map<String, Object> extraFields) {
+
+  /** Normalizes {@code null} collections to empty ones. */
+  // PMD reads a compact constructor's parameter reassignments as unused; they are the fields.
+  @SuppressWarnings("PMD.UnusedAssignment")
+  public CloudChatRequest {
+    history = history == null ? List.of() : List.copyOf(history);
+    imageUrls = imageUrls == null ? List.of() : List.copyOf(imageUrls);
+    extraFields = extraFields == null ? Map.of() : new LinkedHashMap<>(extraFields);
+  }
+
+  /**
+   * Creates a request with no options set.
+   *
+   * @param model the provider's model id
+   * @param system the system message, or {@code null}
+   * @param history prior turns
+   * @param userPrompt the new user turn
+   * @return the request
+   */
+  public static CloudChatRequest of(
+      final String model,
+      final String system,
+      final List<ChatTurn> history,
+      final String userPrompt) {
+    return new CloudChatRequest(model, system, history, userPrompt, null, null, null, null);
+  }
+
+  /**
+   * Returns a copy with {@code max_tokens} set.
+   *
+   * @param value the token limit
+   * @return the new request
+   */
+  public CloudChatRequest withMaxTokens(final Integer value) {
+    return new CloudChatRequest(
+        model, system, history, userPrompt, imageUrls, value, temperature, extraFields);
+  }
+
+  /**
+   * Returns a copy with {@code temperature} set.
+   *
+   * @param value the sampling temperature
+   * @return the new request
+   */
+  public CloudChatRequest withTemperature(final Double value) {
+    return new CloudChatRequest(
+        model, system, history, userPrompt, imageUrls, maxTokens, value, extraFields);
+  }
+
+  /**
+   * Returns a copy with images attached to the user turn.
+   *
+   * @param urls the image URLs
+   * @return the new request
+   */
+  public CloudChatRequest withImages(final List<String> urls) {
+    return new CloudChatRequest(
+        model, system, history, userPrompt, urls, maxTokens, temperature, extraFields);
+  }
+
+  /**
+   * Returns a copy with one more provider-specific top-level body field.
+   *
+   * @param name the field name
+   * @param value the value (serialized with Jackson)
+   * @return the new request
+   */
+  public CloudChatRequest withExtra(final String name, final Object value) {
+    final Map<String, Object> extras = new LinkedHashMap<>(extraFields);
+    extras.put(name, value);
+    return new CloudChatRequest(
+        model, system, history, userPrompt, imageUrls, maxTokens, temperature, extras);
+  }
+}
