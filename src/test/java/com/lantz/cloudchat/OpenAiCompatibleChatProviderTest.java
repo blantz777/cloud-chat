@@ -245,4 +245,19 @@ class OpenAiCompatibleChatProviderTest {
       Thread.interrupted();
     }
   }
+
+  @Test
+  @DisplayName("usage: prompt and completion tokens")
+  void usage() {
+    wireMock.stubFor(
+        post(urlEqualTo(PATH))
+            .willReturn(
+                okJson(
+                    "{\"choices\":[{\"message\":{\"content\":\"a\"},\"finish_reason\":\"stop\"}],"
+                        + "\"usage\":{\"prompt_tokens\":12,\"completion_tokens\":3}}")));
+    CloudChatResponse r =
+        provider("k", Duration.ofSeconds(5)).send(CloudChatRequest.of("m", null, null, "q"));
+    assertEquals(12, r.inputTokens());
+    assertEquals(3, r.outputTokens());
+  }
 }

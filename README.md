@@ -15,7 +15,7 @@ and frame reading through the router).
 | `OpenAiCompatibleChatProvider` | Any `/chat/completions` endpoint: Groq, Gemini's `/v1beta/openai` shim, an OpenAI-type backend, Ollama or the router's `/v1/chat/completions`. `Authorization: Bearer` when a key is given; reads `choices[0].message.content` / `finish_reason` |
 | `AnthropicMessagesChatProvider` | `POST /v1/messages` (Anthropic, or the router's own). Sends `x-api-key` when given, `anthropic-version: 2023-06-01` and any extra headers (e.g. `anthropic-beta`). Joins the `text` blocks (a reply can open with `thinking` blocks); `stop_reason: refusal` is an error; a reply cut off at `max_tokens` is returned with a warning |
 | `CloudChatRequest` | Record: model, optional system message, prior turns, the new user prompt, image URLs (`data:` URLs too), and optional `max_tokens`, `temperature` and provider-specific body fields. `CloudChatRequest.of(...)` plus `withMaxTokens` / `withTemperature` / `withImages` / `withExtra` |
-| `CloudChatResponse` | Record `(text, stopReason)`; `text` is stripped and empty when the provider sent none |
+| `CloudChatResponse` | Record `(text, stopReason, inputTokens, outputTokens)`; `text` is stripped and empty when the provider sent none; the token counts come from the reply's `usage` (`prompt_tokens`/`completion_tokens`; Anthropic's `input_tokens` plus cache reads and writes, `output_tokens`) and are `null` when it has none. A `(text, stopReason)` constructor remains |
 | `ChatTurn` | Record `(role, text)` for a prior turn; `ChatTurn.user(...)` / `ChatTurn.assistant(...)` |
 | `CloudHttp` | The shared JSON POST: one `HttpClient` (10 s connect timeout) and a per-request timeout |
 | `CloudChatException` | The failure type, with the HTTP `status()` when there was one |

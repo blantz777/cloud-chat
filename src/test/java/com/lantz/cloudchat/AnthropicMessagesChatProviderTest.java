@@ -192,4 +192,23 @@ class AnthropicMessagesChatProviderTest {
     assertThrows(IllegalArgumentException.class, () -> p.send(request));
     assertEquals(0, wireMock.getAllServeEvents().size());
   }
+
+  @Test
+  @DisplayName("usage: input counts cache reads and writes; missing usage is null")
+  void usage() {
+    stub(
+        "{\"stop_reason\":\"end_turn\",\"content\":[{\"type\":\"text\",\"text\":\"a\"}],"
+            + "\"usage\":{\"input_tokens\":10,\"cache_read_input_tokens\":5,"
+            + "\"cache_creation_input_tokens\":2,\"output_tokens\":7}}");
+    AnthropicMessagesChatProvider p = provider("k", Duration.ofSeconds(5));
+    CloudChatResponse r = p.send(CloudChatRequest.of("m", null, null, "q"));
+    assertEquals(17, r.inputTokens());
+    assertEquals(7, r.outputTokens());
+
+    stub("{\"stop_reason\":\"end_turn\",\"content\":[{\"type\":\"text\",\"text\":\"a\"}]}");
+    CloudChatResponse none = p.send(CloudChatRequest.of("m", null, null, "q"));
+    assertEquals(null, none.inputTokens());
+    assertEquals(null, none.outputTokens());
+    assertEquals(new CloudChatResponse("t", "s", null, null), new CloudChatResponse("t", "s"));
+  }
 }

@@ -122,6 +122,12 @@ public final class AnthropicMessagesChatProvider implements CloudChatProvider {
     if (MAX_TOKENS.equals(stopReason) && !text.isEmpty()) {
       log.warn("{}: response truncated at max_tokens", name);
     }
-    return new CloudChatResponse(text, stopReason);
+    final JsonNode usage = root.path("usage");
+    return new CloudChatResponse(
+        text,
+        stopReason,
+        CloudChatResponse.tokens(
+            usage, "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"),
+        CloudChatResponse.tokens(usage, "output_tokens"));
   }
 }

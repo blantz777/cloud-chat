@@ -54,11 +54,14 @@ public final class OpenAiCompatibleChatProvider implements CloudChatProvider {
   public CloudChatResponse send(final CloudChatRequest request) {
     final Map<String, String> headers =
         apiKey == null ? Map.of() : Map.of("Authorization", "Bearer " + apiKey);
-    final JsonNode choice =
-        http.postJson(name, url, headers, body(request), timeout).path("choices").path(0);
+    final JsonNode root = http.postJson(name, url, headers, body(request), timeout);
+    final JsonNode choice = root.path("choices").path(0);
+    final JsonNode usage = root.path("usage");
     return new CloudChatResponse(
         choice.path("message").path(CONTENT).asText("").strip(),
-        choice.path("finish_reason").asText("unknown"));
+        choice.path("finish_reason").asText("unknown"),
+        CloudChatResponse.tokens(usage, "prompt_tokens"),
+        CloudChatResponse.tokens(usage, "completion_tokens"));
   }
 
   private ObjectNode body(final CloudChatRequest request) {
