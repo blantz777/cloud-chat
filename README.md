@@ -1,7 +1,7 @@
 # cloud-chat
 
 `com.lantz:cloud-chat` — small, framework-free clients for the two chat APIs the cluster calls
-over HTTP: OpenAI-compatible `/chat/completions` and Anthropic's Messages API. Plain Java 21 on
+over HTTP: OpenAI-compatible `/chat/completions` and Anthropic's Messages API. Plain Java 27 on
 `java.net.http`; dependencies are Jackson (`api`) and SLF4J. No streaming, no tool calls: one
 request, one text reply.
 
@@ -37,7 +37,7 @@ CloudChatResponse reply = groq.send(
 ## Build
 
 ```bash
-./gradlew check                # Spotless, PMD 7.3.0, tests, JaCoCo LINE+BRANCH >= 95%
+./gradlew check                # Spotless, PMD 7.29.0, tests, JaCoCo LINE+BRANCH >= 95%
 ```
 
 Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
