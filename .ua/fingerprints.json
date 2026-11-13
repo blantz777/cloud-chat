@@ -1,11 +1,21 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "",
-  "generatedAt": "2026-11-09T21:06:59.911Z",
+  "gitCommitHash": "05a6474cfbc44f07371adc6e7a968c194f6ea1bc",
+  "generatedAt": "2026-11-13T19:39:01.178Z",
   "files": {
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "d464a08a3777542c89ccc060c5deab7ae3c5cb678a26729508468b174357dd6c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": true
+    },
     "build.gradle": {
       "filePath": "build.gradle",
-      "contentHash": "38196d5a4380d2b309e57920b1654cb9317d22f2977206287e6d6d2ac539b4fb",
+      "contentHash": "4b9cfaab7cd45a5954db77b55655af9b3298e333df0a914b94c97738a516fb51",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -15,7 +25,7 @@
     },
     "gradlew": {
       "filePath": "gradlew",
-      "contentHash": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92",
+      "contentHash": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -25,22 +35,22 @@
     },
     "gradlew.bat": {
       "filePath": "gradlew.bat",
-      "contentHash": "9ca26d733ada3a45f27b2151288f54e75c9f95b287d1f82ef942ec5cc2d4f006",
+      "contentHash": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 94,
+      "totalLines": 113,
       "hasStructuralAnalysis": false
     },
     "pmd-ruleset.xml": {
       "filePath": "pmd-ruleset.xml",
-      "contentHash": "b54b49b57804d6a4034d53a279526f5c32a96a0452c91c6df6a15a0e945ddc50",
+      "contentHash": "1942aa661f793e0c743770e45898da5feac614df7b403fd5f7b4e3a5e6522677",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 71,
+      "totalLines": 82,
       "hasStructuralAnalysis": false
     },
     "settings.gradle": {
@@ -55,7 +65,7 @@
     },
     "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java": {
       "filePath": "src/main/java/com/lantz/cloudchat/AnthropicMessagesChatProvider.java",
-      "contentHash": "5fb6bcca96f9775bf0ef136ed689868e829018036a9308f8ce5a55efbd1f3891",
+      "contentHash": "2c1d6745af1eeed29c23bd42e1e02cd6cbc4376ac4b2d250bba44942c5c120ba",
       "functions": [
         {
           "name": "AnthropicMessagesChatProvider",
@@ -102,7 +112,7 @@
           ],
           "returnType": "CloudChatResponse",
           "exported": false,
-          "lineCount": 22
+          "lineCount": 28
         }
       ],
       "classes": [
@@ -130,7 +140,7 @@
             "http"
           ],
           "exported": true,
-          "lineCount": 107
+          "lineCount": 113
         }
       ],
       "imports": [
@@ -191,7 +201,7 @@
         "send",
         "AnthropicMessagesChatProvider"
       ],
-      "totalLines": 128,
+      "totalLines": 134,
       "hasStructuralAnalysis": true
     },
     "src/main/java/com/lantz/cloudchat/ChatTurn.java": {
@@ -457,22 +467,52 @@
     },
     "src/main/java/com/lantz/cloudchat/CloudChatResponse.java": {
       "filePath": "src/main/java/com/lantz/cloudchat/CloudChatResponse.java",
-      "contentHash": "0b4eb55b403b342657ad9127e1682bd21a75110c219dd1860ba8ace40595312e",
-      "functions": [],
+      "contentHash": "91985cc51b5ae3c5df15b8d089b628ca3061045089ed11eab5701865537ee84b",
+      "functions": [
+        {
+          "name": "CloudChatResponse",
+          "params": [
+            "text",
+            "stopReason"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "tokens",
+          "params": [
+            "usage"
+          ],
+          "returnType": "Integer",
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
       "classes": [
         {
           "name": "CloudChatResponse",
-          "methods": [],
+          "methods": [
+            "CloudChatResponse",
+            "tokens"
+          ],
           "properties": [],
           "exported": true,
-          "lineCount": 1
+          "lineCount": 30
         }
       ],
-      "imports": [],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.JsonNode",
+          "specifiers": [
+            "JsonNode"
+          ]
+        }
+      ],
       "exports": [
+        "CloudChatResponse",
         "CloudChatResponse"
       ],
-      "totalLines": 11,
+      "totalLines": 45,
       "hasStructuralAnalysis": true
     },
     "src/main/java/com/lantz/cloudchat/CloudHttp.java": {
@@ -668,7 +708,7 @@
     },
     "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java": {
       "filePath": "src/main/java/com/lantz/cloudchat/OpenAiCompatibleChatProvider.java",
-      "contentHash": "29a31988cd39c97b012ed7f8c051576830a8f9b9977a82d1ef3ec2c95310e2da",
+      "contentHash": "225c7fdec46f32b1d5a9c2e499f204877e1ffadeba2a4a530893f9a37e8daf41",
       "functions": [
         {
           "name": "OpenAiCompatibleChatProvider",
@@ -696,7 +736,7 @@
           ],
           "returnType": "CloudChatResponse",
           "exported": true,
-          "lineCount": 10
+          "lineCount": 13
         },
         {
           "name": "body",
@@ -726,7 +766,7 @@
             "http"
           ],
           "exported": true,
-          "lineCount": 76
+          "lineCount": 79
         }
       ],
       "imports": [
@@ -767,12 +807,12 @@
         "send",
         "OpenAiCompatibleChatProvider"
       ],
-      "totalLines": 92,
+      "totalLines": 95,
       "hasStructuralAnalysis": true
     },
     "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java": {
       "filePath": "src/test/java/com/lantz/cloudchat/AnthropicMessagesChatProviderTest.java",
-      "contentHash": "198b59ac06195ac4ce738e4ab1f0734fd3e5c4f6f240885ce6a2063e58cb49bf",
+      "contentHash": "5a0214952fcfd751e6c402fe245d49cf6223d4868e464a5ea3fb816d826f7930",
       "functions": [
         {
           "name": "setUp",
@@ -862,6 +902,13 @@
           "returnType": "void",
           "exported": false,
           "lineCount": 10
+        },
+        {
+          "name": "usage",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 18
         }
       ],
       "classes": [
@@ -879,7 +926,8 @@
             "malformedBody",
             "refusal",
             "maxTokens",
-            "imagesUnsupported"
+            "imagesUnsupported",
+            "usage"
           ],
           "properties": [
             "PATH",
@@ -888,7 +936,7 @@
             "http"
           ],
           "exported": false,
-          "lineCount": 177
+          "lineCount": 196
         }
       ],
       "imports": [
@@ -978,7 +1026,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 196,
+      "totalLines": 215,
       "hasStructuralAnalysis": true
     },
     "src/test/java/com/lantz/cloudchat/ChatTurnTest.java": {
@@ -1115,7 +1163,7 @@
     },
     "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java": {
       "filePath": "src/test/java/com/lantz/cloudchat/OpenAiCompatibleChatProviderTest.java",
-      "contentHash": "b5b924f21a86a3bf1bc324dc16d07fb260c4b2ca86c9970c625d28088e6f5727",
+      "contentHash": "14945a72552b04111704a4faac79a4f7bf0cece054bdcfa887f51eef9072ac3a",
       "functions": [
         {
           "name": "setUp",
@@ -1227,6 +1275,13 @@
           "returnType": "void",
           "exported": false,
           "lineCount": 18
+        },
+        {
+          "name": "usage",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 14
         }
       ],
       "classes": [
@@ -1247,7 +1302,8 @@
             "emptyAnswer",
             "noChoices",
             "connectionFailed",
-            "interrupted"
+            "interrupted",
+            "usage"
           ],
           "properties": [
             "PATH",
@@ -1256,7 +1312,7 @@
             "http"
           ],
           "exported": false,
-          "lineCount": 230
+          "lineCount": 245
         }
       ],
       "imports": [
@@ -1346,7 +1402,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 249,
+      "totalLines": 264,
       "hasStructuralAnalysis": true
     },
     "src/test/java/com/lantz/cloudchat/TestNet.java": {
