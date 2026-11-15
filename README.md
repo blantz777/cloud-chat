@@ -42,8 +42,9 @@ CloudChatResponse reply = groq.send(
 
 Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
 ./check-all.sh cloud-chat` (cloud-chat, Ai-router, mealie-helper — they get this source directly).
-`./gradlew publishToMavenLocal` (or `./gradlew publishLibraries` in cluster-build) is only needed to
-build one of them on its own, through its `mavenLocal()` repository.
+Built on its own, a consumer resolves `com.lantz:cloud-chat:1.0.1-SNAPSHOT` from the `ai` org's Maven
+registry on Forgejo, where CI publishes it after a passing push to master (`./gradlew
+publishLibraries` in cluster-build publishes by hand).
 
 It keeps a self-contained build (its own PMD ruleset, no `build-logic` plugin) so it can be reused
 outside this cluster.
