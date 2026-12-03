@@ -89,6 +89,7 @@ class AnthropicMessagesChatProviderTest {
         postRequestedFor(urlEqualTo(PATH))
             .withoutHeader("x-api-key")
             .withRequestBody(notContaining("\"system\""))
+            .withRequestBody(notContaining("\"temperature\""))
             .withRequestBody(
                 matchingJsonPath(
                     "$.max_tokens",
@@ -169,17 +170,61 @@ class AnthropicMessagesChatProviderTest {
   }
 
   @Test
-  @DisplayName("max_tokens: partial text is returned; no text makes answer() throw")
+  @DisplayName("max_tokens: partial text is returned with a warning; no text makes answer() throw")
   void maxTokens() {
     stub("{\"stop_reason\":\"max_tokens\",\"content\":[{\"type\":\"text\",\"text\":\"part\"}]}");
     AnthropicMessagesChatProvider p = provider("k", Duration.ofSeconds(5));
+    CapturingLogProvider.clear();
     assertEquals("part", p.answer(CloudChatRequest.of("m", null, null, "q")));
+    assertEquals(List.of(TRUNCATED_WARNING), truncationWarnings());
 
     stub("{\"stop_reason\":\"max_tokens\",\"content\":[{\"type\":\"thinking\"}]}");
+    CapturingLogProvider.clear();
     CloudChatException ex =
         assertThrows(
             CloudChatException.class, () -> p.answer(CloudChatRequest.of("m", null, null, "q")));
     assertTrue(ex.getMessage().contains("stop_reason=max_tokens"), ex.getMessage());
+    assertEquals(List.of(), truncationWarnings());
+  }
+
+  @Test
+  @DisplayName("a complete reply (end_turn) logs no truncation warning")
+  void noWarningWhenComplete() {
+    stub("{\"stop_reason\":\"end_turn\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}]}");
+    CapturingLogProvider.clear();
+
+    assertEquals(
+        "done",
+        provider("k", Duration.ofSeconds(5)).answer(CloudChatRequest.of("m", null, null, "q")));
+    assertEquals(List.of(), truncationWarnings());
+  }
+
+  @Test
+  @DisplayName("only text blocks count: a text field on another block type is ignored")
+  void nonTextBlockIgnored() {
+    stub(
+        "{\"stop_reason\":\"end_turn\",\"content\":["
+            + "{\"type\":\"tool_use\",\"text\":\"not me\"},"
+            + "{\"type\":\"text\",\"text\":\"answer\"}]}");
+
+    assertEquals(
+        "answer",
+        provider("k", Duration.ofSeconds(5)).answer(CloudChatRequest.of("m", null, null, "q")));
+  }
+
+  @Test
+  @DisplayName("name() is the configured name")
+  void name() {
+    assertEquals("Claude", provider("k", Duration.ofSeconds(5)).name());
+  }
+
+  private static final String TRUNCATED_WARNING =
+      "WARN "
+          + AnthropicMessagesChatProvider.class.getName()
+          + ": Claude: response truncated at max_tokens";
+
+  private static List<String> truncationWarnings() {
+    return CapturingLogProvider.EVENTS.stream().filter(e -> e.contains("truncated")).toList();
   }
 
   @Test

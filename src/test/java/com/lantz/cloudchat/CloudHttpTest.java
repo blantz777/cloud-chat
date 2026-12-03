@@ -34,6 +34,9 @@ class CloudHttpTest {
     String detail = http.errorDetail("{\"error\":\"" + "x".repeat(500) + "\"}");
     assertEquals(CloudHttp.MAX_DETAIL + 1, detail.length());
     assertTrue(detail.endsWith("…"));
+
+    String exact = "y".repeat(CloudHttp.MAX_DETAIL);
+    assertEquals(exact, http.errorDetail("{\"error\":\"" + exact + "\"}"));
   }
 
   @Test

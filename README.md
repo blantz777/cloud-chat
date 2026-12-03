@@ -38,7 +38,12 @@ CloudChatResponse reply = groq.send(
 
 ```bash
 ./gradlew check                # Spotless, PMD 7.29.0, tests, JaCoCo LINE+BRANCH >= 95%
+./gradlew pitest               # PIT mutation testing (not part of check); build/reports/pitest
 ```
+
+PIT mutation score (2026-12-03): 100% — 88 mutants, 88 killed, 0 survivors. The tests read the
+library's log lines through a test-only SLF4J provider (`CapturingLogProvider`, registered in
+`src/test/resources/META-INF/services`).
 
 Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
 ./check-all.sh cloud-chat` (cloud-chat, Ai-router, mealie-helper — they get this source directly).
