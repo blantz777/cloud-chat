@@ -1,5 +1,7 @@
 package com.lantz.cloudchat;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A failed call to a chat provider (cloud API or another LLM endpoint).
  *
@@ -21,7 +23,7 @@ public class CloudChatException extends RuntimeException {
    * @param message the provider-prefixed message
    * @param cause the underlying failure, or {@code null}
    */
-  public CloudChatException(final String message, final Throwable cause) {
+  public CloudChatException(final String message, final @Nullable Throwable cause) {
     this(message, 0, cause);
   }
 
@@ -32,7 +34,8 @@ public class CloudChatException extends RuntimeException {
    * @param status the HTTP status, or {@code 0}
    * @param cause the underlying failure, or {@code null}
    */
-  public CloudChatException(final String message, final int status, final Throwable cause) {
+  public CloudChatException(
+      final String message, final int status, final @Nullable Throwable cause) {
     super(message, cause);
     this.status = status;
   }

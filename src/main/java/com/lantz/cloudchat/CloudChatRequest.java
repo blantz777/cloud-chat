@@ -3,6 +3,7 @@ package com.lantz.cloudchat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 /**
  * One provider-neutral chat request: an optional system message, prior turns, and the new user
@@ -19,12 +20,12 @@ import java.util.Map;
  */
 public record CloudChatRequest(
     String model,
-    String system,
+    @Nullable String system,
     List<ChatTurn> history,
     String userPrompt,
     List<String> imageUrls,
-    Integer maxTokens,
-    Double temperature,
+    @Nullable Integer maxTokens,
+    @Nullable Double temperature,
     Map<String, Object> extraFields) {
 
   /** Normalizes {@code null} collections to empty ones. */
@@ -50,7 +51,8 @@ public record CloudChatRequest(
       final String system,
       final List<ChatTurn> history,
       final String userPrompt) {
-    return new CloudChatRequest(model, system, history, userPrompt, null, null, null, null);
+    return new CloudChatRequest(
+        model, system, history, userPrompt, List.of(), null, null, Map.of());
   }
 
   /**

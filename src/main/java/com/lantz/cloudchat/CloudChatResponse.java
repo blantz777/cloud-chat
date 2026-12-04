@@ -1,6 +1,7 @@
 package com.lantz.cloudchat;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A provider's reply.
@@ -13,7 +14,7 @@ import com.fasterxml.jackson.databind.JsonNode;
  * @param outputTokens the output tokens the provider billed, or {@code null} when it reported none
  */
 public record CloudChatResponse(
-    String text, String stopReason, Integer inputTokens, Integer outputTokens) {
+    String text, String stopReason, @Nullable Integer inputTokens, @Nullable Integer outputTokens) {
 
   /**
    * A reply without token usage.
@@ -33,7 +34,7 @@ public record CloudChatResponse(
    * @param fields the fields to add up
    * @return the count, or {@code null}
    */
-  static Integer tokens(final JsonNode usage, final String... fields) {
+  static @Nullable Integer tokens(final JsonNode usage, final String... fields) {
     Integer total = null;
     for (final String field : fields) {
       final JsonNode count = usage.path(field);
