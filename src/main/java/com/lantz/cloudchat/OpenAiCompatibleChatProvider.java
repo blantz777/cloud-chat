@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.time.Duration;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 /**
  * An OpenAI-compatible {@code /chat/completions} endpoint: Groq, Gemini's {@code /v1beta/openai}
@@ -19,7 +20,7 @@ public final class OpenAiCompatibleChatProvider implements CloudChatProvider {
 
   private final String name;
   private final String url;
-  private final String apiKey;
+  private final @Nullable String apiKey;
   private final Duration timeout;
   private final CloudHttp http;
 
@@ -35,7 +36,7 @@ public final class OpenAiCompatibleChatProvider implements CloudChatProvider {
   public OpenAiCompatibleChatProvider(
       final String name,
       final String url,
-      final String apiKey,
+      final @Nullable String apiKey,
       final Duration timeout,
       final CloudHttp http) {
     this.name = name;

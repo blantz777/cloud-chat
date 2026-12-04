@@ -48,7 +48,7 @@ public record CloudChatRequest(
    */
   public static CloudChatRequest of(
       final String model,
-      final String system,
+      final @Nullable String system,
       final List<ChatTurn> history,
       final String userPrompt) {
     return new CloudChatRequest(

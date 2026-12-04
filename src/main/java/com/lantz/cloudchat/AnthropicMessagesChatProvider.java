@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,7 +35,7 @@ public final class AnthropicMessagesChatProvider implements CloudChatProvider {
 
   private final String name;
   private final String url;
-  private final String apiKey;
+  private final @Nullable String apiKey;
   private final Duration timeout;
   private final Map<String, String> extraHeaders;
   private final CloudHttp http;
@@ -52,7 +53,7 @@ public final class AnthropicMessagesChatProvider implements CloudChatProvider {
   public AnthropicMessagesChatProvider(
       final String name,
       final String url,
-      final String apiKey,
+      final @Nullable String apiKey,
       final Duration timeout,
       final Map<String, String> extraHeaders,
       final CloudHttp http) {
