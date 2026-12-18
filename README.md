@@ -53,3 +53,7 @@ publishLibraries` in cluster-build publishes by hand).
 
 It keeps a self-contained build (its own PMD ruleset, no `build-logic` plugin) so it can be reused
 outside this cluster.
+
+## Licence
+
+This library is licensed under the GNU Lesser General Public License, version 3 or later (LGPL-3.0-or-later). See [COPYING.LESSER](COPYING.LESSER), which adds to the GNU General Public License in [COPYING](COPYING).
