@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU Lesser General Public License along
  * with this library. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.cloudchat;
+package net.blantz.cloudchat;
 
 /**
  * A chat endpoint reached over HTTP: an OpenAI-compatible chat-completions API ({@link

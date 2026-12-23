@@ -14,10 +14,10 @@
  * You should have received a copy of the GNU Lesser General Public License along
  * with this library. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.cloudchat;
+package net.blantz.cloudchat;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
-import static com.lantz.cloudchat.TestNet.LOOPBACK;
+import static net.blantz.cloudchat.TestNet.LOOPBACK;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;

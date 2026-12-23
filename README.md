@@ -1,6 +1,6 @@
 # cloud-chat
 
-`com.lantz:cloud-chat` — small, framework-free clients for the two chat APIs the cluster calls
+`net.blantz:cloud-chat` — small, framework-free clients for the two chat APIs the cluster calls
 over HTTP: OpenAI-compatible `/chat/completions` and Anthropic's Messages API. Plain Java 27 on
 `java.net.http`; dependencies are Jackson (`api`) and SLF4J. No streaming, no tool calls: one
 request, one text reply.
@@ -47,7 +47,7 @@ library's log lines through a test-only SLF4J provider (`CapturingLogProvider`, 
 
 Build it with its consumers through the composite build: `cd ~/git/ai/cluster-build &&
 ./check-all.sh cloud-chat` (cloud-chat, Ai-router, mealie-helper — they get this source directly).
-Built on its own, a consumer resolves `com.lantz:cloud-chat:1.0.1-SNAPSHOT` from the `ai` org's Maven
+Built on its own, a consumer resolves `net.blantz:cloud-chat:1.0.1-SNAPSHOT` from the `ai` org's Maven
 registry on Forgejo, where CI publishes it after a passing push to master (`./gradlew
 publishLibraries` in cluster-build publishes by hand).
 
